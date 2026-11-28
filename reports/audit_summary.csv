@@ -1,0 +1,8 @@
+table_name,row_count,column_count,total_missing_cells,overall_missing_pct,duplicate_rows,duplicate_pct,candidate_primary_keys,date_columns,numeric_columns,issues_summary
+Sales Order_data,121253,4,0,0.0,0,0.0,SalesOrderLineKey; Sales Order Line,,SalesOrderLineKey,
+Sales Territory_data,11,4,0,0.0,0,0.0,SalesTerritoryKey; Region,,SalesTerritoryKey,
+Sales_data,121253,15,2113,0.12,0,0.0,SalesOrderLineKey,,SalesOrderLineKey; ResellerKey; CustomerKey; ProductKey; OrderDateKey; DueDateKey; ShipDateKey; SalesTerritoryKey; Order Quantity; Unit Price; Extended Amount; Unit Price Discount Pct; Product Standard Cost; Total Product Cost; Sales Amount,Total missing cells: 2113 (0.12%)
+Reseller_data,702,8,0,0.0,0,0.0,ResellerKey; Reseller ID,,ResellerKey,
+Date_data,1461,7,0,0.0,0,0.0,DateKey; Date; Full Date,Date; Month; Full Date,DateKey; MonthKey,
+Product_data,397,9,56,1.57,0,0.0,ProductKey,,ProductKey; Standard Cost; List Price,Total missing cells: 56 (1.57%)
+Customer_data,18485,7,0,0.0,0,0.0,CustomerKey; Customer ID,,CustomerKey,

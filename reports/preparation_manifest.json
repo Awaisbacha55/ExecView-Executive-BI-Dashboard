@@ -1,0 +1,94 @@
+{
+  "source_file": "data\\raw\\AdventureWorks Sales.xlsx",
+  "prepared_timestamp_utc": "2026-11-28T07:30:15.310272+00:00",
+  "tables": [
+    {
+      "source_sheet": "Sales Order_data",
+      "output_file": "data\\processed\\dim_sales_order_clean.csv",
+      "raw_rows": 121253,
+      "raw_cols": 4,
+      "clean_rows": 121253,
+      "clean_cols": 4,
+      "rows_removed": 0,
+      "transformations": [
+        "Trimmed text whitespace and standardized column names to snake_case."
+      ]
+    },
+    {
+      "source_sheet": "Sales Territory_data",
+      "output_file": "data\\processed\\dim_sales_territory_clean.csv",
+      "raw_rows": 11,
+      "raw_cols": 4,
+      "clean_rows": 11,
+      "clean_cols": 4,
+      "rows_removed": 0,
+      "transformations": [
+        "Trimmed text whitespace and standardized column names to snake_case."
+      ]
+    },
+    {
+      "source_sheet": "Sales_data",
+      "output_file": "data\\processed\\fact_sales_clean.csv",
+      "raw_rows": 121253,
+      "raw_cols": 15,
+      "clean_rows": 121253,
+      "clean_cols": 15,
+      "rows_removed": 0,
+      "transformations": [
+        "Converted ShipDateKey from float64 to nullable Int64; preserved 2,113 NULLs (unshipped orders).",
+        "Preserved ResellerKey=-1 (Internet channel) and CustomerKey=-1 (Reseller channel) sentinel keys.",
+        "Standardized column names to snake_case."
+      ]
+    },
+    {
+      "source_sheet": "Reseller_data",
+      "output_file": "data\\processed\\dim_reseller_clean.csv",
+      "raw_rows": 702,
+      "raw_cols": 8,
+      "clean_rows": 702,
+      "clean_cols": 8,
+      "rows_removed": 0,
+      "transformations": [
+        "Trimmed text whitespace and standardized column names to snake_case."
+      ]
+    },
+    {
+      "source_sheet": "Date_data",
+      "output_file": "data\\processed\\dim_date_clean.csv",
+      "raw_rows": 1461,
+      "raw_cols": 7,
+      "clean_rows": 1461,
+      "clean_cols": 7,
+      "rows_removed": 0,
+      "transformations": [
+        "Formatted Date column as ISO YYYY-MM-DD.",
+        "Standardized column names to snake_case."
+      ]
+    },
+    {
+      "source_sheet": "Product_data",
+      "output_file": "data\\processed\\dim_product_clean.csv",
+      "raw_rows": 397,
+      "raw_cols": 9,
+      "clean_rows": 397,
+      "clean_cols": 9,
+      "rows_removed": 0,
+      "transformations": [
+        "Imputed 56 missing Color values (Components/Accessories) with 'Not Applicable'.",
+        "Standardized column names to snake_case."
+      ]
+    },
+    {
+      "source_sheet": "Customer_data",
+      "output_file": "data\\processed\\dim_customer_clean.csv",
+      "raw_rows": 18485,
+      "raw_cols": 7,
+      "clean_rows": 18485,
+      "clean_cols": 7,
+      "rows_removed": 0,
+      "transformations": [
+        "Trimmed text whitespace and standardized column names to snake_case."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Raw & large datasets
+data/raw/*.xlsx
+data/raw/*.xls
+data/raw/*.csv
+data/raw/*.parquet
+*.xlsx
+*.xls
+*.zip
+*.dump
+
+# Processed data (keep directory structure and small audit reports if needed, ignore large data files)
+data/processed/*.parquet
+data/processed/*.xlsx
+data/processed/*_clean.csv
+
+# Power BI temporary, lock, and large binary files
+*.pbix~
+*.pbit~
+*.tmp
+~$*
+.pbi/
+
+# Credentials & secrets
+.env
+.env.*
+*.pem
+*.key
+secrets/
+credentials*
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

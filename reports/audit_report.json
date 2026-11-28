@@ -1,0 +1,1596 @@
+{
+  "metadata": {
+    "source_file": "data\\raw\\AdventureWorks Sales.xlsx",
+    "file_size_bytes": 14322931,
+    "audit_timestamp_utc": "2026-11-28T07:28:32.445795+00:00",
+    "sheet_count": 7
+  },
+  "tables": [
+    {
+      "table_name": "Sales Order_data",
+      "row_count": 121253,
+      "column_count": 4,
+      "column_names": [
+        "Channel",
+        "SalesOrderLineKey",
+        "Sales Order",
+        "Sales Order Line"
+      ],
+      "total_missing_cells": 0,
+      "overall_missing_pct": 0.0,
+      "duplicate_rows": 0,
+      "duplicate_pct": 0.0,
+      "candidate_primary_keys": [
+        "SalesOrderLineKey",
+        "Sales Order Line"
+      ],
+      "date_columns": [],
+      "numeric_columns": [
+        "SalesOrderLineKey"
+      ],
+      "table_issues": [],
+      "columns": [
+        {
+          "column_name": "Channel",
+          "pandas_dtype": "str",
+          "semantic_type": "text",
+          "non_null_count": 121253,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 2,
+          "unique_pct_of_non_null": 0.0,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "Reseller",
+            "Reseller",
+            "Reseller"
+          ],
+          "issues": [],
+          "text_stats": {
+            "leading_trailing_whitespace_count": 0,
+            "placeholder_value_count": 0,
+            "min_length": 8,
+            "max_length": 8
+          }
+        },
+        {
+          "column_name": "SalesOrderLineKey",
+          "pandas_dtype": "int64",
+          "semantic_type": "integer",
+          "non_null_count": 121253,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 121253,
+          "unique_pct_of_non_null": 100.0,
+          "is_candidate_pk": true,
+          "sample_values": [
+            "43659001",
+            "43659002",
+            "43659003"
+          ],
+          "issues": [],
+          "numeric_stats": {
+            "min": 43659001.0,
+            "max": 75123003.0,
+            "mean": 57826421.6075,
+            "negative_count": 0,
+            "zero_count": 0
+          }
+        },
+        {
+          "column_name": "Sales Order",
+          "pandas_dtype": "str",
+          "semantic_type": "text",
+          "non_null_count": 121253,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 31455,
+          "unique_pct_of_non_null": 25.94,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "SO43659",
+            "SO43659",
+            "SO43659"
+          ],
+          "issues": [],
+          "text_stats": {
+            "leading_trailing_whitespace_count": 0,
+            "placeholder_value_count": 0,
+            "min_length": 7,
+            "max_length": 7
+          }
+        },
+        {
+          "column_name": "Sales Order Line",
+          "pandas_dtype": "str",
+          "semantic_type": "text",
+          "non_null_count": 121253,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 121253,
+          "unique_pct_of_non_null": 100.0,
+          "is_candidate_pk": true,
+          "sample_values": [
+            "SO43659 - 1",
+            "SO43659 - 2",
+            "SO43659 - 3"
+          ],
+          "issues": [],
+          "text_stats": {
+            "leading_trailing_whitespace_count": 0,
+            "placeholder_value_count": 0,
+            "min_length": 11,
+            "max_length": 12
+          }
+        }
+      ]
+    },
+    {
+      "table_name": "Sales Territory_data",
+      "row_count": 11,
+      "column_count": 4,
+      "column_names": [
+        "SalesTerritoryKey",
+        "Region",
+        "Country",
+        "Group"
+      ],
+      "total_missing_cells": 0,
+      "overall_missing_pct": 0.0,
+      "duplicate_rows": 0,
+      "duplicate_pct": 0.0,
+      "candidate_primary_keys": [
+        "SalesTerritoryKey",
+        "Region"
+      ],
+      "date_columns": [],
+      "numeric_columns": [
+        "SalesTerritoryKey"
+      ],
+      "table_issues": [],
+      "columns": [
+        {
+          "column_name": "SalesTerritoryKey",
+          "pandas_dtype": "int64",
+          "semantic_type": "integer",
+          "non_null_count": 11,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 11,
+          "unique_pct_of_non_null": 100.0,
+          "is_candidate_pk": true,
+          "sample_values": [
+            "1",
+            "2",
+            "3"
+          ],
+          "issues": [],
+          "numeric_stats": {
+            "min": 1.0,
+            "max": 11.0,
+            "mean": 6.0,
+            "negative_count": 0,
+            "zero_count": 0
+          }
+        },
+        {
+          "column_name": "Region",
+          "pandas_dtype": "str",
+          "semantic_type": "text",
+          "non_null_count": 11,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 11,
+          "unique_pct_of_non_null": 100.0,
+          "is_candidate_pk": true,
+          "sample_values": [
+            "Northwest",
+            "Northeast",
+            "Central"
+          ],
+          "issues": [],
+          "text_stats": {
+            "leading_trailing_whitespace_count": 0,
+            "placeholder_value_count": 0,
+            "min_length": 6,
+            "max_length": 14
+          }
+        },
+        {
+          "column_name": "Country",
+          "pandas_dtype": "str",
+          "semantic_type": "text",
+          "non_null_count": 11,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 7,
+          "unique_pct_of_non_null": 63.64,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "United States",
+            "United States",
+            "United States"
+          ],
+          "issues": [],
+          "text_stats": {
+            "leading_trailing_whitespace_count": 0,
+            "placeholder_value_count": 0,
+            "min_length": 6,
+            "max_length": 14
+          }
+        },
+        {
+          "column_name": "Group",
+          "pandas_dtype": "str",
+          "semantic_type": "text",
+          "non_null_count": 11,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 4,
+          "unique_pct_of_non_null": 36.36,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "North America",
+            "North America",
+            "North America"
+          ],
+          "issues": [],
+          "text_stats": {
+            "leading_trailing_whitespace_count": 0,
+            "placeholder_value_count": 0,
+            "min_length": 6,
+            "max_length": 13
+          }
+        }
+      ]
+    },
+    {
+      "table_name": "Sales_data",
+      "row_count": 121253,
+      "column_count": 15,
+      "column_names": [
+        "SalesOrderLineKey",
+        "ResellerKey",
+        "CustomerKey",
+        "ProductKey",
+        "OrderDateKey",
+        "DueDateKey",
+        "ShipDateKey",
+        "SalesTerritoryKey",
+        "Order Quantity",
+        "Unit Price",
+        "Extended Amount",
+        "Unit Price Discount Pct",
+        "Product Standard Cost",
+        "Total Product Cost",
+        "Sales Amount"
+      ],
+      "total_missing_cells": 2113,
+      "overall_missing_pct": 0.12,
+      "duplicate_rows": 0,
+      "duplicate_pct": 0.0,
+      "candidate_primary_keys": [
+        "SalesOrderLineKey"
+      ],
+      "date_columns": [],
+      "numeric_columns": [
+        "SalesOrderLineKey",
+        "ResellerKey",
+        "CustomerKey",
+        "ProductKey",
+        "OrderDateKey",
+        "DueDateKey",
+        "ShipDateKey",
+        "SalesTerritoryKey",
+        "Order Quantity",
+        "Unit Price",
+        "Extended Amount",
+        "Unit Price Discount Pct",
+        "Product Standard Cost",
+        "Total Product Cost",
+        "Sales Amount"
+      ],
+      "table_issues": [
+        "Total missing cells: 2113 (0.12%)"
+      ],
+      "columns": [
+        {
+          "column_name": "SalesOrderLineKey",
+          "pandas_dtype": "int64",
+          "semantic_type": "integer",
+          "non_null_count": 121253,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 121253,
+          "unique_pct_of_non_null": 100.0,
+          "is_candidate_pk": true,
+          "sample_values": [
+            "43659001",
+            "43659002",
+            "43659003"
+          ],
+          "issues": [],
+          "numeric_stats": {
+            "min": 43659001.0,
+            "max": 75123003.0,
+            "mean": 57826421.6075,
+            "negative_count": 0,
+            "zero_count": 0
+          }
+        },
+        {
+          "column_name": "ResellerKey",
+          "pandas_dtype": "int64",
+          "semantic_type": "integer",
+          "non_null_count": 121253,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 636,
+          "unique_pct_of_non_null": 0.52,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "676",
+            "676",
+            "676"
+          ],
+          "issues": [
+            "Negative values detected: 60398"
+          ],
+          "numeric_stats": {
+            "min": -1.0,
+            "max": 701.0,
+            "mean": 170.0434,
+            "negative_count": 60398,
+            "zero_count": 0
+          }
+        },
+        {
+          "column_name": "CustomerKey",
+          "pandas_dtype": "int64",
+          "semantic_type": "integer",
+          "non_null_count": 121253,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 18485,
+          "unique_pct_of_non_null": 15.24,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "-1",
+            "-1",
+            "-1"
+          ],
+          "issues": [
+            "Negative values detected: 60855"
+          ],
+          "numeric_stats": {
+            "min": -1.0,
+            "max": 29483.0,
+            "mean": 9384.8339,
+            "negative_count": 60855,
+            "zero_count": 0
+          }
+        },
+        {
+          "column_name": "ProductKey",
+          "pandas_dtype": "int64",
+          "semantic_type": "integer",
+          "non_null_count": 121253,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 350,
+          "unique_pct_of_non_null": 0.29,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "349",
+            "350",
+            "351"
+          ],
+          "issues": [],
+          "numeric_stats": {
+            "min": 212.0,
+            "max": 606.0,
+            "mean": 424.8841,
+            "negative_count": 0,
+            "zero_count": 0
+          }
+        },
+        {
+          "column_name": "OrderDateKey",
+          "pandas_dtype": "int64",
+          "semantic_type": "integer",
+          "non_null_count": 121253,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 1081,
+          "unique_pct_of_non_null": 0.89,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "20170702",
+            "20170702",
+            "20170702"
+          ],
+          "issues": [],
+          "numeric_stats": {
+            "min": 20170701.0,
+            "max": 20200615.0,
+            "mean": 20191578.9256,
+            "negative_count": 0,
+            "zero_count": 0
+          }
+        },
+        {
+          "column_name": "DueDateKey",
+          "pandas_dtype": "int64",
+          "semantic_type": "integer",
+          "non_null_count": 121253,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 1081,
+          "unique_pct_of_non_null": 0.89,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "20170712",
+            "20170712",
+            "20170712"
+          ],
+          "issues": [],
+          "numeric_stats": {
+            "min": 20170711.0,
+            "max": 20200625.0,
+            "mean": 20191826.4439,
+            "negative_count": 0,
+            "zero_count": 0
+          }
+        },
+        {
+          "column_name": "ShipDateKey",
+          "pandas_dtype": "float64",
+          "semantic_type": "float",
+          "non_null_count": 119140,
+          "null_count": 2113,
+          "null_pct": 1.74,
+          "unique_count": 1074,
+          "unique_pct_of_non_null": 0.9,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "20170709.0",
+            "20170709.0",
+            "20170709.0"
+          ],
+          "issues": [
+            "Missing values: 2113 (1.74%)"
+          ],
+          "numeric_stats": {
+            "min": 20170708.0,
+            "max": 20200615.0,
+            "mean": 20191594.1419,
+            "negative_count": 0,
+            "zero_count": 0
+          }
+        },
+        {
+          "column_name": "SalesTerritoryKey",
+          "pandas_dtype": "int64",
+          "semantic_type": "integer",
+          "non_null_count": 121253,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 10,
+          "unique_pct_of_non_null": 0.01,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "5",
+            "5",
+            "5"
+          ],
+          "issues": [],
+          "numeric_stats": {
+            "min": 1.0,
+            "max": 10.0,
+            "mean": 5.41,
+            "negative_count": 0,
+            "zero_count": 0
+          }
+        },
+        {
+          "column_name": "Order Quantity",
+          "pandas_dtype": "int64",
+          "semantic_type": "integer",
+          "non_null_count": 121253,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 41,
+          "unique_pct_of_non_null": 0.03,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "1",
+            "3",
+            "1"
+          ],
+          "issues": [],
+          "numeric_stats": {
+            "min": 1.0,
+            "max": 44.0,
+            "mean": 2.2661,
+            "negative_count": 0,
+            "zero_count": 0
+          }
+        },
+        {
+          "column_name": "Unit Price",
+          "pandas_dtype": "float64",
+          "semantic_type": "float",
+          "non_null_count": 121253,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 275,
+          "unique_pct_of_non_null": 0.23,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "2024.994",
+            "2024.994",
+            "2024.994"
+          ],
+          "issues": [],
+          "numeric_stats": {
+            "min": 1.3282,
+            "max": 3578.27,
+            "mean": 465.1805,
+            "negative_count": 0,
+            "zero_count": 0
+          }
+        },
+        {
+          "column_name": "Extended Amount",
+          "pandas_dtype": "float64",
+          "semantic_type": "float",
+          "non_null_count": 121253,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 1444,
+          "unique_pct_of_non_null": 1.19,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "2024.994",
+            "6074.982",
+            "2024.994"
+          ],
+          "issues": [],
+          "numeric_stats": {
+            "min": 1.374,
+            "max": 30992.91,
+            "mean": 909.9716,
+            "negative_count": 0,
+            "zero_count": 0
+          }
+        },
+        {
+          "column_name": "Unit Price Discount Pct",
+          "pandas_dtype": "int64",
+          "semantic_type": "integer",
+          "non_null_count": 121253,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 1,
+          "unique_pct_of_non_null": 0.0,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "0",
+            "0",
+            "0"
+          ],
+          "issues": [],
+          "numeric_stats": {
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "negative_count": 0,
+            "zero_count": 121253
+          }
+        },
+        {
+          "column_name": "Product Standard Cost",
+          "pandas_dtype": "float64",
+          "semantic_type": "float",
+          "non_null_count": 121253,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 125,
+          "unique_pct_of_non_null": 0.1,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "1898.0944",
+            "1898.0944",
+            "1898.0944"
+          ],
+          "issues": [],
+          "numeric_stats": {
+            "min": 0.8565,
+            "max": 2171.2942,
+            "mean": 362.6436,
+            "negative_count": 0,
+            "zero_count": 0
+          }
+        },
+        {
+          "column_name": "Total Product Cost",
+          "pandas_dtype": "float64",
+          "semantic_type": "float",
+          "non_null_count": 121253,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 1453,
+          "unique_pct_of_non_null": 1.2,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "1898.0944",
+            "5694.2832",
+            "1898.0944"
+          ],
+          "issues": [],
+          "numeric_stats": {
+            "min": 0.8565,
+            "max": 38530.3854,
+            "mean": 802.1072,
+            "negative_count": 0,
+            "zero_count": 0
+          }
+        },
+        {
+          "column_name": "Sales Amount",
+          "pandas_dtype": "float64",
+          "semantic_type": "float",
+          "non_null_count": 121253,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 1464,
+          "unique_pct_of_non_null": 1.21,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "2024.994",
+            "6074.982",
+            "2024.994"
+          ],
+          "issues": [],
+          "numeric_stats": {
+            "min": 1.374,
+            "max": 27893.619,
+            "mean": 905.6211,
+            "negative_count": 0,
+            "zero_count": 0
+          }
+        }
+      ]
+    },
+    {
+      "table_name": "Reseller_data",
+      "row_count": 702,
+      "column_count": 8,
+      "column_names": [
+        "ResellerKey",
+        "Reseller ID",
+        "Business Type",
+        "Reseller",
+        "City",
+        "State-Province",
+        "Country-Region",
+        "Postal Code"
+      ],
+      "total_missing_cells": 0,
+      "overall_missing_pct": 0.0,
+      "duplicate_rows": 0,
+      "duplicate_pct": 0.0,
+      "candidate_primary_keys": [
+        "ResellerKey",
+        "Reseller ID"
+      ],
+      "date_columns": [],
+      "numeric_columns": [
+        "ResellerKey"
+      ],
+      "table_issues": [],
+      "columns": [
+        {
+          "column_name": "ResellerKey",
+          "pandas_dtype": "int64",
+          "semantic_type": "integer",
+          "non_null_count": 702,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 702,
+          "unique_pct_of_non_null": 100.0,
+          "is_candidate_pk": true,
+          "sample_values": [
+            "-1",
+            "1",
+            "2"
+          ],
+          "issues": [
+            "Negative values detected: 1"
+          ],
+          "numeric_stats": {
+            "min": -1.0,
+            "max": 701.0,
+            "mean": 350.4986,
+            "negative_count": 1,
+            "zero_count": 0
+          }
+        },
+        {
+          "column_name": "Reseller ID",
+          "pandas_dtype": "str",
+          "semantic_type": "text",
+          "non_null_count": 702,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 702,
+          "unique_pct_of_non_null": 100.0,
+          "is_candidate_pk": true,
+          "sample_values": [
+            "[Not Applicable]",
+            "AW00000001",
+            "AW00000002"
+          ],
+          "issues": [],
+          "text_stats": {
+            "leading_trailing_whitespace_count": 0,
+            "placeholder_value_count": 0,
+            "min_length": 10,
+            "max_length": 16
+          }
+        },
+        {
+          "column_name": "Business Type",
+          "pandas_dtype": "str",
+          "semantic_type": "text",
+          "non_null_count": 702,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 4,
+          "unique_pct_of_non_null": 0.57,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "[Not Applicable]",
+            "Value Added Reseller",
+            "Specialty Bike Shop"
+          ],
+          "issues": [],
+          "text_stats": {
+            "leading_trailing_whitespace_count": 0,
+            "placeholder_value_count": 0,
+            "min_length": 9,
+            "max_length": 20
+          }
+        },
+        {
+          "column_name": "Reseller",
+          "pandas_dtype": "str",
+          "semantic_type": "text",
+          "non_null_count": 702,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 700,
+          "unique_pct_of_non_null": 99.72,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "[Not Applicable]",
+            "A Bike Store",
+            "Progressive Sports"
+          ],
+          "issues": [],
+          "text_stats": {
+            "leading_trailing_whitespace_count": 0,
+            "placeholder_value_count": 0,
+            "min_length": 9,
+            "max_length": 41
+          }
+        },
+        {
+          "column_name": "City",
+          "pandas_dtype": "str",
+          "semantic_type": "text",
+          "non_null_count": 702,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 452,
+          "unique_pct_of_non_null": 64.39,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "[Not Applicable]",
+            "Seattle",
+            "Renton"
+          ],
+          "issues": [],
+          "text_stats": {
+            "leading_trailing_whitespace_count": 0,
+            "placeholder_value_count": 0,
+            "min_length": 4,
+            "max_length": 20
+          }
+        },
+        {
+          "column_name": "State-Province",
+          "pandas_dtype": "str",
+          "semantic_type": "text",
+          "non_null_count": 702,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 66,
+          "unique_pct_of_non_null": 9.4,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "[Not Applicable]",
+            "Washington",
+            "Washington"
+          ],
+          "issues": [],
+          "text_stats": {
+            "leading_trailing_whitespace_count": 0,
+            "placeholder_value_count": 0,
+            "min_length": 4,
+            "max_length": 19
+          }
+        },
+        {
+          "column_name": "Country-Region",
+          "pandas_dtype": "str",
+          "semantic_type": "text",
+          "non_null_count": 702,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 7,
+          "unique_pct_of_non_null": 1.0,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "[Not Applicable]",
+            "United States",
+            "United States"
+          ],
+          "issues": [],
+          "text_stats": {
+            "leading_trailing_whitespace_count": 0,
+            "placeholder_value_count": 0,
+            "min_length": 6,
+            "max_length": 16
+          }
+        },
+        {
+          "column_name": "Postal Code",
+          "pandas_dtype": "str",
+          "semantic_type": "text",
+          "non_null_count": 702,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 502,
+          "unique_pct_of_non_null": 71.51,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "[Not Applicable]",
+            "98104",
+            "98055"
+          ],
+          "issues": [],
+          "text_stats": {
+            "leading_trailing_whitespace_count": 0,
+            "placeholder_value_count": 0,
+            "min_length": 2,
+            "max_length": 16
+          }
+        }
+      ]
+    },
+    {
+      "table_name": "Date_data",
+      "row_count": 1461,
+      "column_count": 7,
+      "column_names": [
+        "DateKey",
+        "Date",
+        "Fiscal Year",
+        "Fiscal Quarter",
+        "Month",
+        "Full Date",
+        "MonthKey"
+      ],
+      "total_missing_cells": 0,
+      "overall_missing_pct": 0.0,
+      "duplicate_rows": 0,
+      "duplicate_pct": 0.0,
+      "candidate_primary_keys": [
+        "DateKey",
+        "Date",
+        "Full Date"
+      ],
+      "date_columns": [
+        "Date",
+        "Month",
+        "Full Date"
+      ],
+      "numeric_columns": [
+        "DateKey",
+        "MonthKey"
+      ],
+      "table_issues": [],
+      "columns": [
+        {
+          "column_name": "DateKey",
+          "pandas_dtype": "int64",
+          "semantic_type": "integer",
+          "non_null_count": 1461,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 1461,
+          "unique_pct_of_non_null": 100.0,
+          "is_candidate_pk": true,
+          "sample_values": [
+            "20170701",
+            "20170702",
+            "20170703"
+          ],
+          "issues": [],
+          "numeric_stats": {
+            "min": 20170701.0,
+            "max": 20210630.0,
+            "mean": 20190633.7995,
+            "negative_count": 0,
+            "zero_count": 0
+          }
+        },
+        {
+          "column_name": "Date",
+          "pandas_dtype": "datetime64[us]",
+          "semantic_type": "datetime",
+          "non_null_count": 1461,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 1461,
+          "unique_pct_of_non_null": 100.0,
+          "is_candidate_pk": true,
+          "sample_values": [
+            "2017-07-01 00:00:00",
+            "2017-07-02 00:00:00",
+            "2017-07-03 00:00:00"
+          ],
+          "issues": [],
+          "date_stats": {
+            "min_date": "2017-07-01 00:00:00",
+            "max_date": "2021-06-30 00:00:00"
+          }
+        },
+        {
+          "column_name": "Fiscal Year",
+          "pandas_dtype": "str",
+          "semantic_type": "text",
+          "non_null_count": 1461,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 4,
+          "unique_pct_of_non_null": 0.27,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "FY2018",
+            "FY2018",
+            "FY2018"
+          ],
+          "issues": [],
+          "text_stats": {
+            "leading_trailing_whitespace_count": 0,
+            "placeholder_value_count": 0,
+            "min_length": 6,
+            "max_length": 6
+          }
+        },
+        {
+          "column_name": "Fiscal Quarter",
+          "pandas_dtype": "str",
+          "semantic_type": "text",
+          "non_null_count": 1461,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 16,
+          "unique_pct_of_non_null": 1.1,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "FY2018 Q1",
+            "FY2018 Q1",
+            "FY2018 Q1"
+          ],
+          "issues": [],
+          "text_stats": {
+            "leading_trailing_whitespace_count": 0,
+            "placeholder_value_count": 0,
+            "min_length": 9,
+            "max_length": 9
+          }
+        },
+        {
+          "column_name": "Month",
+          "pandas_dtype": "str",
+          "semantic_type": "date_string",
+          "non_null_count": 1461,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 48,
+          "unique_pct_of_non_null": 3.29,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "2017 Jul",
+            "2017 Jul",
+            "2017 Jul"
+          ],
+          "issues": [
+            "Stored as string but appears to contain dates"
+          ],
+          "text_stats": {
+            "leading_trailing_whitespace_count": 0,
+            "placeholder_value_count": 0,
+            "min_length": 8,
+            "max_length": 8
+          }
+        },
+        {
+          "column_name": "Full Date",
+          "pandas_dtype": "str",
+          "semantic_type": "date_string",
+          "non_null_count": 1461,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 1461,
+          "unique_pct_of_non_null": 100.0,
+          "is_candidate_pk": true,
+          "sample_values": [
+            "2017 Jul, 01",
+            "2017 Jul, 02",
+            "2017 Jul, 03"
+          ],
+          "issues": [
+            "Stored as string but appears to contain dates"
+          ],
+          "text_stats": {
+            "leading_trailing_whitespace_count": 0,
+            "placeholder_value_count": 0,
+            "min_length": 12,
+            "max_length": 12
+          }
+        },
+        {
+          "column_name": "MonthKey",
+          "pandas_dtype": "int64",
+          "semantic_type": "integer",
+          "non_null_count": 1461,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 48,
+          "unique_pct_of_non_null": 3.29,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "201707",
+            "201707",
+            "201707"
+          ],
+          "issues": [],
+          "numeric_stats": {
+            "min": 201707.0,
+            "max": 202106.0,
+            "mean": 201906.1807,
+            "negative_count": 0,
+            "zero_count": 0
+          }
+        }
+      ]
+    },
+    {
+      "table_name": "Product_data",
+      "row_count": 397,
+      "column_count": 9,
+      "column_names": [
+        "ProductKey",
+        "SKU",
+        "Product",
+        "Standard Cost",
+        "Color",
+        "List Price",
+        "Model",
+        "Subcategory",
+        "Category"
+      ],
+      "total_missing_cells": 56,
+      "overall_missing_pct": 1.57,
+      "duplicate_rows": 0,
+      "duplicate_pct": 0.0,
+      "candidate_primary_keys": [
+        "ProductKey"
+      ],
+      "date_columns": [],
+      "numeric_columns": [
+        "ProductKey",
+        "Standard Cost",
+        "List Price"
+      ],
+      "table_issues": [
+        "Total missing cells: 56 (1.57%)"
+      ],
+      "columns": [
+        {
+          "column_name": "ProductKey",
+          "pandas_dtype": "int64",
+          "semantic_type": "integer",
+          "non_null_count": 397,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 397,
+          "unique_pct_of_non_null": 100.0,
+          "is_candidate_pk": true,
+          "sample_values": [
+            "210",
+            "211",
+            "212"
+          ],
+          "issues": [],
+          "numeric_stats": {
+            "min": 210.0,
+            "max": 606.0,
+            "mean": 408.0,
+            "negative_count": 0,
+            "zero_count": 0
+          }
+        },
+        {
+          "column_name": "SKU",
+          "pandas_dtype": "str",
+          "semantic_type": "text",
+          "non_null_count": 397,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 295,
+          "unique_pct_of_non_null": 74.31,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "FR-R92B-58",
+            "FR-R92R-58",
+            "HL-U509-R"
+          ],
+          "issues": [],
+          "text_stats": {
+            "leading_trailing_whitespace_count": 0,
+            "placeholder_value_count": 0,
+            "min_length": 7,
+            "max_length": 10
+          }
+        },
+        {
+          "column_name": "Product",
+          "pandas_dtype": "str",
+          "semantic_type": "text",
+          "non_null_count": 397,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 295,
+          "unique_pct_of_non_null": 74.31,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "HL Road Frame - Black, 58",
+            "HL Road Frame - Red, 58",
+            "Sport-100 Helmet, Red"
+          ],
+          "issues": [],
+          "text_stats": {
+            "leading_trailing_whitespace_count": 0,
+            "placeholder_value_count": 0,
+            "min_length": 5,
+            "max_length": 32
+          }
+        },
+        {
+          "column_name": "Standard Cost",
+          "pandas_dtype": "float64",
+          "semantic_type": "float",
+          "non_null_count": 397,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 134,
+          "unique_pct_of_non_null": 33.75,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "868.6342",
+            "868.6342",
+            "12.0278"
+          ],
+          "issues": [],
+          "numeric_stats": {
+            "min": 0.8565,
+            "max": 2171.2942,
+            "mean": 436.4541,
+            "negative_count": 0,
+            "zero_count": 0
+          }
+        },
+        {
+          "column_name": "Color",
+          "pandas_dtype": "str",
+          "semantic_type": "text",
+          "non_null_count": 341,
+          "null_count": 56,
+          "null_pct": 14.11,
+          "unique_count": 9,
+          "unique_pct_of_non_null": 2.64,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "Black",
+            "Red",
+            "Red"
+          ],
+          "issues": [
+            "Missing values: 56 (14.11%)"
+          ],
+          "text_stats": {
+            "leading_trailing_whitespace_count": 0,
+            "placeholder_value_count": 0,
+            "min_length": 3,
+            "max_length": 12
+          }
+        },
+        {
+          "column_name": "List Price",
+          "pandas_dtype": "float64",
+          "semantic_type": "float",
+          "non_null_count": 397,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 120,
+          "unique_pct_of_non_null": 30.23,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "1431.5",
+            "1431.5",
+            "33.6442"
+          ],
+          "issues": [],
+          "numeric_stats": {
+            "min": 2.29,
+            "max": 3578.27,
+            "mean": 751.1068,
+            "negative_count": 0,
+            "zero_count": 0
+          }
+        },
+        {
+          "column_name": "Model",
+          "pandas_dtype": "str",
+          "semantic_type": "text",
+          "non_null_count": 397,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 119,
+          "unique_pct_of_non_null": 29.97,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "HL Road Frame",
+            "HL Road Frame",
+            "Sport-100"
+          ],
+          "issues": [],
+          "text_stats": {
+            "leading_trailing_whitespace_count": 0,
+            "placeholder_value_count": 0,
+            "min_length": 5,
+            "max_length": 27
+          }
+        },
+        {
+          "column_name": "Subcategory",
+          "pandas_dtype": "str",
+          "semantic_type": "text",
+          "non_null_count": 397,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 37,
+          "unique_pct_of_non_null": 9.32,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "Road Frames",
+            "Road Frames",
+            "Helmets"
+          ],
+          "issues": [],
+          "text_stats": {
+            "leading_trailing_whitespace_count": 0,
+            "placeholder_value_count": 0,
+            "min_length": 4,
+            "max_length": 17
+          }
+        },
+        {
+          "column_name": "Category",
+          "pandas_dtype": "str",
+          "semantic_type": "text",
+          "non_null_count": 397,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 4,
+          "unique_pct_of_non_null": 1.01,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "Components",
+            "Components",
+            "Accessories"
+          ],
+          "issues": [],
+          "text_stats": {
+            "leading_trailing_whitespace_count": 0,
+            "placeholder_value_count": 0,
+            "min_length": 5,
+            "max_length": 11
+          }
+        }
+      ]
+    },
+    {
+      "table_name": "Customer_data",
+      "row_count": 18485,
+      "column_count": 7,
+      "column_names": [
+        "CustomerKey",
+        "Customer ID",
+        "Customer",
+        "City",
+        "State-Province",
+        "Country-Region",
+        "Postal Code"
+      ],
+      "total_missing_cells": 0,
+      "overall_missing_pct": 0.0,
+      "duplicate_rows": 0,
+      "duplicate_pct": 0.0,
+      "candidate_primary_keys": [
+        "CustomerKey",
+        "Customer ID"
+      ],
+      "date_columns": [],
+      "numeric_columns": [
+        "CustomerKey"
+      ],
+      "table_issues": [],
+      "columns": [
+        {
+          "column_name": "CustomerKey",
+          "pandas_dtype": "int64",
+          "semantic_type": "integer",
+          "non_null_count": 18485,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 18485,
+          "unique_pct_of_non_null": 100.0,
+          "is_candidate_pk": true,
+          "sample_values": [
+            "-1",
+            "11000",
+            "11001"
+          ],
+          "issues": [
+            "Negative values detected: 1"
+          ],
+          "numeric_stats": {
+            "min": -1.0,
+            "max": 29483.0,
+            "mean": 20240.4049,
+            "negative_count": 1,
+            "zero_count": 0
+          }
+        },
+        {
+          "column_name": "Customer ID",
+          "pandas_dtype": "str",
+          "semantic_type": "text",
+          "non_null_count": 18485,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 18485,
+          "unique_pct_of_non_null": 100.0,
+          "is_candidate_pk": true,
+          "sample_values": [
+            "[Not Applicable]",
+            "AW00011000",
+            "AW00011001"
+          ],
+          "issues": [],
+          "text_stats": {
+            "leading_trailing_whitespace_count": 0,
+            "placeholder_value_count": 0,
+            "min_length": 10,
+            "max_length": 16
+          }
+        },
+        {
+          "column_name": "Customer",
+          "pandas_dtype": "str",
+          "semantic_type": "text",
+          "non_null_count": 18485,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 18401,
+          "unique_pct_of_non_null": 99.55,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "[Not Applicable]",
+            "Jon Yang",
+            "Eugene Huang"
+          ],
+          "issues": [],
+          "text_stats": {
+            "leading_trailing_whitespace_count": 0,
+            "placeholder_value_count": 0,
+            "min_length": 6,
+            "max_length": 26
+          }
+        },
+        {
+          "column_name": "City",
+          "pandas_dtype": "str",
+          "semantic_type": "text",
+          "non_null_count": 18485,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 270,
+          "unique_pct_of_non_null": 1.46,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "[Not Applicable]",
+            "Rockhampton",
+            "Seaford"
+          ],
+          "issues": [],
+          "text_stats": {
+            "leading_trailing_whitespace_count": 0,
+            "placeholder_value_count": 0,
+            "min_length": 3,
+            "max_length": 21
+          }
+        },
+        {
+          "column_name": "State-Province",
+          "pandas_dtype": "str",
+          "semantic_type": "text",
+          "non_null_count": 18485,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 54,
+          "unique_pct_of_non_null": 0.29,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "[Not Applicable]",
+            "Queensland",
+            "Victoria"
+          ],
+          "issues": [],
+          "text_stats": {
+            "leading_trailing_whitespace_count": 0,
+            "placeholder_value_count": 0,
+            "min_length": 4,
+            "max_length": 19
+          }
+        },
+        {
+          "column_name": "Country-Region",
+          "pandas_dtype": "str",
+          "semantic_type": "text",
+          "non_null_count": 18485,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 7,
+          "unique_pct_of_non_null": 0.04,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "[Not Applicable]",
+            "Australia",
+            "Australia"
+          ],
+          "issues": [],
+          "text_stats": {
+            "leading_trailing_whitespace_count": 0,
+            "placeholder_value_count": 0,
+            "min_length": 6,
+            "max_length": 16
+          }
+        },
+        {
+          "column_name": "Postal Code",
+          "pandas_dtype": "str",
+          "semantic_type": "text",
+          "non_null_count": 18485,
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 324,
+          "unique_pct_of_non_null": 1.75,
+          "is_candidate_pk": false,
+          "sample_values": [
+            "[Not Applicable]",
+            "4700",
+            "3198"
+          ],
+          "issues": [],
+          "text_stats": {
+            "leading_trailing_whitespace_count": 0,
+            "placeholder_value_count": 0,
+            "min_length": 2,
+            "max_length": 16
+          }
+        }
+      ]
+    }
+  ],
+  "potential_relationships": [
+    {
+      "column": "City",
+      "table_a": "Reseller_data",
+      "table_a_unique": 452,
+      "table_b": "Customer_data",
+      "table_b_unique": 270,
+      "overlapping_values": 163
+    },
+    {
+      "column": "Country-Region",
+      "table_a": "Reseller_data",
+      "table_a_unique": 7,
+      "table_b": "Customer_data",
+      "table_b_unique": 7,
+      "overlapping_values": 7
+    },
+    {
+      "column": "CustomerKey",
+      "table_a": "Sales_data",
+      "table_a_unique": 18485,
+      "table_b": "Customer_data",
+      "table_b_unique": 18485,
+      "overlapping_values": 18485
+    },
+    {
+      "column": "Postal Code",
+      "table_a": "Reseller_data",
+      "table_a_unique": 502,
+      "table_b": "Customer_data",
+      "table_b_unique": 324,
+      "overlapping_values": 194
+    },
+    {
+      "column": "ProductKey",
+      "table_a": "Sales_data",
+      "table_a_unique": 350,
+      "table_b": "Product_data",
+      "table_b_unique": 397,
+      "overlapping_values": 350
+    },
+    {
+      "column": "ResellerKey",
+      "table_a": "Sales_data",
+      "table_a_unique": 636,
+      "table_b": "Reseller_data",
+      "table_b_unique": 702,
+      "overlapping_values": 636
+    },
+    {
+      "column": "SalesOrderLineKey",
+      "table_a": "Sales Order_data",
+      "table_a_unique": 121253,
+      "table_b": "Sales_data",
+      "table_b_unique": 121253,
+      "overlapping_values": 121253
+    },
+    {
+      "column": "SalesTerritoryKey",
+      "table_a": "Sales Territory_data",
+      "table_a_unique": 11,
+      "table_b": "Sales_data",
+      "table_b_unique": 10,
+      "overlapping_values": 10
+    },
+    {
+      "column": "State-Province",
+      "table_a": "Reseller_data",
+      "table_a_unique": 66,
+      "table_b": "Customer_data",
+      "table_b_unique": 54,
+      "overlapping_values": 49
+    }
+  ]
+}
