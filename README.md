@@ -47,8 +47,9 @@ Executive Sales & Business Intelligence Dashboard/
 │   ├── day1-data-audit.md    # Detailed Day 1 data audit & quality findings
 │   ├── data-dictionary.md    # Column-level schema & definitions
 │   ├── powerbi-prep-plan.md  # Power Query & Day 2 star-schema modeling plan
-│   └── project-progress.md   # 6-day delivery tracker
-├── powerbi/                  # Power BI (.pbix) files (Day 2+)
+│   ├── project-progress.md   # 6-day delivery tracker
+│   └── star-schema.md        # Verified Day 2 Star Schema documentation
+├── powerbi/                  # Power BI (.pbix) model (ExecView.pbix)
 ├── reports/
 │   ├── audit_summary.csv     # Table-level audit metrics
 │   ├── audit_columns.csv     # Column-level profiling metrics
@@ -67,6 +68,12 @@ Executive Sales & Business Intelligence Dashboard/
 - Confirmed sentinel key behavior (`-1` = `[Not Applicable]`) for cross-channel rows (`Internet` vs. `Reseller`).
 - Built [`scripts/data_preparation.py`](scripts/data_preparation.py) to generate reproducible cleaned CSVs without altering raw data.
 - Documented the data dictionary, Power Query transformation steps, and Day 2 star-schema blueprint.
+
+## Day 2 Progress
+
+- Built the Power BI Star Schema in [`powerbi/ExecView.pbix`](powerbi/ExecView.pbix) (`Fact_Sales` with `121,253` rows + 5 conformed dimensions).
+- Merged `channel` and `sales_order` from `Dim_SalesOrder` into `Fact_Sales` in Power Query and disabled `Dim_SalesOrder` load to eliminate `1:1` bi-directional filtering.
+- Configured `1:*` single-direction relationships (`Dimension -> Fact`), including active (`order_date_key`) and inactive (`due_date_key`, `ship_date_key`) role-playing date relationships, marked `Dim_Date` as the official Date Table, and documented the model in [`docs/star-schema.md`](docs/star-schema.md).
 
 ## Planned Dashboard Features
 
