@@ -46,6 +46,7 @@ Executive Sales & Business Intelligence Dashboard/
 ├── docs/
 │   ├── day1-data-audit.md    # Detailed Day 1 data audit & quality findings
 │   ├── data-dictionary.md    # Column-level schema & definitions
+│   ├── dax-measures.md       # Centralized _Measures DAX KPI library (Day 3)
 │   ├── powerbi-prep-plan.md  # Power Query & Day 2 star-schema modeling plan
 │   ├── project-progress.md   # 6-day delivery tracker
 │   └── star-schema.md        # Verified Day 2 Star Schema documentation
@@ -74,6 +75,12 @@ Executive Sales & Business Intelligence Dashboard/
 - Built the Power BI Star Schema in [`powerbi/ExecView.pbix`](powerbi/ExecView.pbix) (`Fact_Sales` with `121,253` rows + 5 conformed dimensions).
 - Merged `channel` and `sales_order` from `Dim_SalesOrder` into `Fact_Sales` in Power Query and disabled `Dim_SalesOrder` load to eliminate `1:1` bi-directional filtering.
 - Configured `1:*` single-direction relationships (`Dimension -> Fact`), including active (`order_date_key`) and inactive (`due_date_key`, `ship_date_key`) role-playing date relationships, marked `Dim_Date` as the official Date Table, and documented the model in [`docs/star-schema.md`](docs/star-schema.md).
+
+## Day 3 Progress
+
+- Built and verified all 13 core financial, order, time-intelligence, and role-playing date DAX measures inside the `_Measures` table in [`powerbi/ExecView.pbix`](powerbi/ExecView.pbix) (with `Column1` hidden).
+- Documented every measure, DAX expression, and number format in [`docs/dax-measures.md`](docs/dax-measures.md).
+- **Next Up:** Day 4 — Executive Overview & Sales Analysis Dashboard design and visuals.
 
 ## Planned Dashboard Features
 
