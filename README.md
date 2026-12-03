@@ -1,7 +1,7 @@
 # ExecView — Executive Sales & Business Intelligence Dashboard (Power BI)
 
-> **Live Report:** `[Live Power BI Service Report Link]`  
-> **Video Walkthrough:** `[2–3 Minute Walkthrough Video Link]`
+> **Walkthrough Video (2–3 Min Demo):** [Watch on YouTube](https://youtu.be/LzK1zfE0TLY)  
+> **Interactive Report:** Download and open `powerbi/ExecView.pbix` in Power BI Desktop (demonstrated in the walkthrough video above)
 
 An end-to-end, executive-grade Business Intelligence solution built on the **AdventureWorks Sales** dataset (`121,253` order line items across `FY2018`–`FY2020`). **ExecView** combines reproducible Python data auditing and preparation with a Power BI Star Schema semantic model, **18+ centralized DAX measures**, interactive drill-through, custom hover tooltips, and **Row-Level Security (RLS)** for regional managers.
 
