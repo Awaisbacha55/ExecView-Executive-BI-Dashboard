@@ -1,12 +1,12 @@
-# Day 2 — Power BI Star Schema Model
+# Power BI Star Schema Model
 
-This document describes the production **Star Schema** semantic model implemented in [`powerbi/ExecView.pbix`](../powerbi/ExecView.pbix) on Day 2.
+This document describes the production **Star Schema** semantic model implemented in [`powerbi/ExecView.pbix`](../powerbi/ExecView.pbix).
 
 ---
 
 ## 1. Star Schema Diagram
 
-![ExecView Star Schema](../screenshots/star-schema.png)
+![ExecView Star Schema](images/data-model.png)
 
 ---
 

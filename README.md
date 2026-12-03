@@ -1,39 +1,92 @@
-# ExecView — Executive Sales & Business Intelligence Dashboard
+# ExecView — Executive Sales & Business Intelligence Dashboard (Power BI)
 
-An end-to-end, executive-grade Business Intelligence solution built on the **AdventureWorks Sales** dataset, combining reproducible Python data auditing and preparation with a Power BI star-schema semantic model and interactive executive reporting.
+> **Live Report:** `[Live Power BI Service Report Link]`  
+> **Video Walkthrough:** `[2–3 Minute Walkthrough Video Link]`
+
+An end-to-end, executive-grade Business Intelligence solution built on the **AdventureWorks Sales** dataset (`121,253` order line items across `FY2018`–`FY2020`). **ExecView** combines reproducible Python data auditing and preparation with a Power BI Star Schema semantic model, **18+ centralized DAX measures**, interactive drill-through, custom hover tooltips, and **Row-Level Security (RLS)** for regional managers.
 
 ---
 
-## Business Problem
+## Dashboard Preview
 
-Executive leadership needs a single, trustworthy view of multi-year commercial performance across both **Internet (Direct-to-Consumer)** and **Reseller (B2B)** sales channels. Raw transactional exports alone do not answer strategic questions around:
+![ExecView Executive Overview](docs/images/executive-overview.png)
 
-- Revenue, gross margin, and order volume trends across fiscal years and quarters.
-- Channel profitability (`Internet` vs. `Reseller`) and regional territory performance.
-- Product category, subcategory, and SKU-level margin drivers.
-- Customer and reseller concentration, repeat purchasing, and fulfillment/shipping lag.
+---
 
-## Project Objectives
+## Problem Statement & Business Objective
 
-1. **Data Reliability:** Audit and validate all source tables for completeness, key integrity, and business-rule consistency before modeling.
-2. **Star-Schema Modeling:** Build a clean, scalable Power BI dimensional model (`Sales_data` fact table + conformed dimensions + role-playing date relationships).
-3. **Executive KPIs & DAX:** Implement standardized time-intelligence, margin, and channel-performance DAX measures.
-4. **Decision-Ready Dashboards:** Deliver executive overview, sales & product performance, and customer/reseller analytics pages with drill-through, custom tooltips, and Row-Level Security (RLS).
+Executive leadership needs a single, trustworthy view of multi-year commercial performance across both **Internet (Direct-to-Consumer)** and **Reseller (B2B)** channels. Raw Excel exports do not answer strategic questions around:
 
-## Dataset Information
+- **Profitability vs. Volume:** Which channels, regions, and product categories drive net profit rather than just top-line revenue?
+- **Target Attainment:** Where are actual sales lagging behind targets, and how do ordered vs. shipped sales compare?
+- **Customer Growth & Retention:** How is the customer base expanding over time between new and returning buyers?
+- **Governed Access:** How can regional managers securely view only their assigned territory group?
 
-- **Source File:** `AdventureWorks Sales.xlsx` (14.32 MB, 7 worksheets)
-- **Date Coverage:** Transactions from `2017-07-01` to `2020-06-15`; calendar dimension (`Date_data`) spans `2017-07-01` to `2021-06-30` (4 fiscal years: `FY2018`–`FY2021`).
-- **Total Fact Rows:** `121,253` sales order line items (`60,398` Internet + `60,855` Reseller).
-- **Note on Redistribution:** Raw Excel data and generated clean CSVs are excluded from Git via `.gitignore` to keep the repository lightweight and respect dataset licensing.
+---
 
-## Technology Stack
+## Data Sources & Star Schema Architecture
 
-- **Data Audit & Preparation:** Python 3.12, Pandas 3.1.1, OpenPyXL 3.1.5, `uv`
-- **BI & Semantic Modeling:** Power BI Desktop, Power Query (M), DAX
-- **Version Control:** Git, GitHub
+- **Source Workbook:** `AdventureWorks Sales.xlsx` (7 worksheets, `121,253` fact rows, `2017-07-01` to `2020-06-15` transactions; `Date_data` spans `2017-07-01` to `2021-06-30`).
+- **Data Audit & Preparation:** Audited with [`scripts/data_audit.py`](scripts/data_audit.py) and cleaned reproducibly with [`scripts/data_preparation.py`](scripts/data_preparation.py) (see [`docs/day1-data-audit.md`](docs/day1-data-audit.md) and [`docs/data-dictionary.md`](docs/data-dictionary.md)).
+- **Power Query Optimization:** Merged `channel` and `sales_order` from `Dim_SalesOrder` into `Fact_Sales` via `sales_order_line_key` and disabled `Dim_SalesOrder` load to prevent a `1:1` bi-directional relationship.
 
-## Project Structure
+![ExecView Star Schema Data Model](docs/images/data-model.png)
+
+Full relationship details and Date Table configuration are documented in [`docs/star-schema.md`](docs/star-schema.md).
+
+---
+
+## Data Modeling, DAX Engineering & Governance
+
+- **Star Schema:** `Fact_Sales` (`121,253` rows) surrounded by 5 conformed dimensions (`Dim_Date`, `Dim_Product`, `Dim_Customer`, `Dim_Reseller`, `Dim_SalesTerritory`) with `1:*` single-direction (`Dimension -> Fact`) relationships, plus inactive role-playing date keys (`due_date_key`, `ship_date_key`).
+- **DAX Measure Library (18+ Measures):** Centralized in `_Measures` across Core Financial KPIs, Target & Variance (`Sales Target`, `Target Variance %`), Time Intelligence (`MTD`, `YTD`, `PY`, `YoY %`, `USERELATIONSHIP` for `Shipped Sales`), and Customer Intelligence (`New Customers`, `Returning Customers`). See [`docs/dax-measures.md`](docs/dax-measures.md).
+- **Interactive UX & Governance:**
+  - **Drill-Through:** Hidden `Region & Product Detail` page for line-item transaction inspection.
+  - **Custom Tooltips:** Hidden `KPI Tooltip` hover page for contextual metric breakdowns.
+  - **Row-Level Security (RLS):** Regional manager roles (`North America`, `Europe`, `Pacific`) filtering `Dim_SalesTerritory[group]`.
+
+---
+
+## Dashboard Walkthrough & Key Visuals
+
+### 1. Executive Performance Overview
+Tracks headline KPIs (**`$110M` Total Sales**, **`$13M` Total Profit**, **`11.4%` Profit Margin %**), monthly sales & margin trends, regional revenue leaders (`Southwest $24M`, `Canada $16M`, `Northwest $16M`, `Australia $11M`), and category mix (`Bikes $95M`, `Components $12M`, `Clothing $2M`, `Accessories $1M`).
+
+![Executive Overview](docs/images/executive-overview.png)
+
+### 2. Sales & Product Deep-Dive
+Compares `Total Sales` vs. `Sales Target` across product hierarchies, tracks `Ordered vs. Shipped Sales` alongside `Target Variance %`, and breaks down `Internet` (`45.4%` margin) vs. `Reseller` (`5.4%` margin) performance by territory group with conditional formatting.
+
+![Sales & Product Deep-Dive](docs/images/sales-deep-dive.png)
+
+### 3. Customer & Geography Analysis
+Maps global customer reach by country, visualizes the **FY2020 Q1–Q4** surge in **New vs. Returning Customers**, and ranks the **Top 10 Customers by Total Sales**.
+
+![Customer & Geography Analysis](docs/images/customer-analysis.png)
+
+### 4. Drill-Through: Region & Product Detail
+Right-clicking a region or category drills through to transaction-level detail (`date`, `product`, `channel`, `Total Sales`, `Total Profit`, `Profit Margin %`) with a back navigation button.
+
+![Drill-Through Detail](docs/images/drill-through-detail.png)
+
+### 5. Row-Level Security (RLS) Verification
+Verified via Power BI Desktop **View as** (`Europe` role): dynamically restricts the report to `United Kingdom ($7.7M)`, `France ($7.3M)`, and `Germany ($4.9M)` (`$20M` Total Sales, `$4M` Total Profit, `17.8%` Profit Margin %).
+
+![RLS View As Europe](docs/images/rls-view-as.png)
+
+---
+
+## Key Findings & Recommendations
+
+- **Channel Margin Gap:** `Internet` delivers **`45.4%`** profit margin vs. **`5.4%`** for `Reseller`—shifting promotional focus toward D2C offers the fastest path to margin expansion.
+- **Product Concentration:** `Bikes` account for **`$95M`** (~86% of revenue), while `Accessories` (`$1M`) and `Clothing` (`$2M`) are under-penetrated and include negative-margin (`-10.0%`) Reseller SKUs.
+- **Customer Momentum:** Active customers expanded sharply in `FY2020 Q1`–`Q4` (4.5K–5.5K/quarter) with a rising Returning Customer share.
+
+Read the full analysis and 3 leadership recommendations in [`docs/insights-report.md`](docs/insights-report.md).
+
+---
+
+## Repository Structure & How to Run / Test RLS
 
 ```text
 Executive Sales & Business Intelligence Dashboard/
@@ -41,58 +94,45 @@ Executive Sales & Business Intelligence Dashboard/
 ├── .gitignore
 ├── data/
 │   ├── README.md
-│   ├── raw/                  # Untouched source Excel workbook (gitignored)
-│   └── processed/            # Reproducible cleaned CSVs (gitignored)
+│   ├── raw/                        # Raw Excel workbook (gitignored)
+│   └── processed/                  # Reproducible cleaned CSVs (gitignored)
 ├── docs/
-│   ├── day1-data-audit.md    # Detailed Day 1 data audit & quality findings
-│   ├── data-dictionary.md    # Column-level schema & definitions
-│   ├── dax-measures.md       # Centralized _Measures DAX KPI library (Day 3)
-│   ├── powerbi-prep-plan.md  # Power Query & Day 2 star-schema modeling plan
-│   ├── project-progress.md   # 6-day delivery tracker
-│   └── star-schema.md        # Verified Day 2 Star Schema documentation
-├── powerbi/                  # Power BI (.pbix) model (ExecView.pbix)
+│   ├── images/                     # Final Power BI report & model screenshots
+│   ├── data-dictionary.md          # 54-column schema & definitions
+│   ├── dax-measures.md             # Centralized _Measures DAX KPI library
+│   ├── day1-data-audit.md          # Data quality & audit findings
+│   ├── insights-report.md          # Executive insights & recommendations
+│   ├── powerbi-prep-plan.md        # Power Query & modeling checklist
+│   ├── project-progress.md         # Delivery tracker
+│   └── star-schema.md              # Star Schema architecture & relationships
+├── powerbi/
+│   └── ExecView.pbix               # Power BI Desktop report & semantic model
 ├── reports/
-│   ├── audit_summary.csv     # Table-level audit metrics
-│   ├── audit_columns.csv     # Column-level profiling metrics
-│   ├── audit_report.json     # Full structured audit output
-│   └── preparation_manifest.json
-├── screenshots/              # Dashboard captures (Day 4+)
+│   ├── audit_summary.csv           # Table-level audit metrics
+│   ├── audit_columns.csv           # Column-level profiling metrics
+│   ├── audit_report.json           # Full structured audit output
+│   └── preparation_manifest.json   # Data preparation manifest
 └── scripts/
-    ├── data_audit.py         # Reusable Excel workbook profiler
-    └── data_preparation.py   # Reproducible cleaning & CSV export pipeline
+    ├── data_audit.py               # Reusable Excel workbook profiler
+    └── data_preparation.py         # Reproducible cleaning & CSV export pipeline
 ```
 
-## Day 1 Progress
+### Reproduce the Python Data Audit & Preparation
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+pip install pandas openpyxl
+python scripts/data_audit.py --input "data/raw/AdventureWorks Sales.xlsx" --output-dir "reports"
+python scripts/data_preparation.py --input "data/raw/AdventureWorks Sales.xlsx" --processed-dir "data/processed" --reports-dir "reports"
+```
 
-- Audited all 7 worksheets (`263,562` total rows across all sheets; `54` columns total) using [`scripts/data_audit.py`](scripts/data_audit.py).
-- Verified zero duplicate rows across all 7 tables and identified exact missing-value patterns (`2,113` unshipped `ShipDateKey` nulls in `Sales_data` and `56` missing `Color` values in `Product_data`).
-- Confirmed sentinel key behavior (`-1` = `[Not Applicable]`) for cross-channel rows (`Internet` vs. `Reseller`).
-- Built [`scripts/data_preparation.py`](scripts/data_preparation.py) to generate reproducible cleaned CSVs without altering raw data.
-- Documented the data dictionary, Power Query transformation steps, and Day 2 star-schema blueprint.
+### Open the Report & Test RLS in Power BI Desktop
+1. Open [`powerbi/ExecView.pbix`](powerbi/ExecView.pbix) in **Power BI Desktop**.
+2. Go to **Modeling -> View as** and select **North America**, **Europe**, or **Pacific** to verify dynamic territory filtering.
 
-## Day 2 Progress
+---
 
-- Built the Power BI Star Schema in [`powerbi/ExecView.pbix`](powerbi/ExecView.pbix) (`Fact_Sales` with `121,253` rows + 5 conformed dimensions).
-- Merged `channel` and `sales_order` from `Dim_SalesOrder` into `Fact_Sales` in Power Query and disabled `Dim_SalesOrder` load to eliminate `1:1` bi-directional filtering.
-- Configured `1:*` single-direction relationships (`Dimension -> Fact`), including active (`order_date_key`) and inactive (`due_date_key`, `ship_date_key`) role-playing date relationships, marked `Dim_Date` as the official Date Table, and documented the model in [`docs/star-schema.md`](docs/star-schema.md).
+## Limitations & Future Enhancements
 
-## Day 3 Progress
-
-- Built and verified all 13 core financial, order, time-intelligence, and role-playing date DAX measures inside the `_Measures` table in [`powerbi/ExecView.pbix`](powerbi/ExecView.pbix) (with `Column1` hidden).
-- Documented every measure, DAX expression, and number format in [`docs/dax-measures.md`](docs/dax-measures.md).
-- **Next Up:** Day 4 — Executive Overview & Sales Analysis Dashboard design and visuals.
-
-## Planned Dashboard Features
-
-- **Executive Overview:** Revenue, Gross Profit, Gross Margin %, Orders, YoY growth KPIs, and fiscal trendlines.
-- **Sales & Product Performance:** Channel comparison (`Internet` vs. `Reseller`), Territory/Country breakdown, Category/Subcategory margin matrix.
-- **Customer & Reseller Analytics:** Top customers/resellers, geographic distribution, order frequency, and drill-through order details.
-- **Governance & UX:** Custom report-page tooltips, bookmark navigation, and Row-Level Security (RLS) by Sales Territory Group.
-
-## Future Development Roadmap
-
-- **Day 2:** Star-schema modeling in Power BI Desktop (`Sales_data` + 6 dimensions, active/inactive date relationships).
-- **Day 3:** Core and time-intelligence DAX measure library (`YoY %`, `MoM %`, `Margin %`, `YTD`, `Shipping Lag`).
-- **Day 4:** Executive Overview & Sales Analysis report pages.
-- **Day 5:** Customer/Reseller Analytics, drill-through, custom tooltips, and RLS.
-- **Day 6:** UI polish, performance tuning, Power BI Service publishing, and portfolio walkthrough.
+- **Snapshot Limitations:** `2,113` orders from `2020-06-09` to `2020-06-15` have null `ShipDateKey` (unshipped as of the export date); `Customer_data` lacks demographic attributes (age, income bracket).
+- **Future Enhancements:** Add automated Power BI Service scheduled refresh, dynamic currency conversion, and RFM customer segmentation scoring.
