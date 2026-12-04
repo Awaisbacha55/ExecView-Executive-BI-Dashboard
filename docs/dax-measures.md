@@ -43,6 +43,24 @@ All time-intelligence measures evaluate against `Dim_Date[date]` (active relatio
 
 ---
 
+## Time Intelligence Verification
+
+Python calculations against the raw `AdventureWorks Sales.xlsx` workbook match the verified Power BI DAX results below. Python joins `Sales_data.OrderDateKey` to `Date_data.DateKey`, sums `Sales Amount`, and uses inclusive date ranges. FY2020 YTD is cumulative from July 1 through each quarter-end; Q4 is through the last available sales date, June 15, 2020. Dollar values are rounded to the nearest dollar.
+
+| Metric | Python (raw workbook) | Power BI DAX (verified) | Result |
+|---|---:|---:|---|
+| FY2019 equal period (2018-07-01 to 2019-06-15) | $32,894,287 | $32,894,287 | Match |
+| FY2020 equal period (2019-07-01 to 2020-06-15) | $51,878,275 | $51,878,275 | Match |
+| Equal-period YoY growth | 57.7% | 57.7% | Match |
+| FY2020 YTD Q1 (through 2019-09-30) | $13,864,317 | $13,864,317 | Match |
+| FY2020 YTD Q2 (through 2019-12-31) | $27,409,557 | $27,409,557 | Match |
+| FY2020 YTD Q3 (through 2020-03-31) | $39,144,623 | $39,144,623 | Match |
+| FY2020 YTD Q4 (through 2020-06-15) | $51,878,275 | $51,878,275 | Match |
+
+The unrounded Python equal-period totals are `$32,894,286.63` (FY2019) and `$51,878,274.54` (FY2020), giving `57.712113%` growth. Q4 is a partial fiscal quarter because the workbook snapshot ends before the June 30 fiscal year-end.
+
+---
+
 ## 4. Customer Intelligence KPIs
 
 | Measure | DAX Expression | Format | Business Definition |
