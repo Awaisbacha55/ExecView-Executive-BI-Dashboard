@@ -33,9 +33,9 @@ All time-intelligence measures evaluate against `Dim_Date[date]` (active relatio
 | Measure | DAX Expression | Format | Business Definition |
 |---|---|---|---|
 | `Sales MTD` | `TOTALMTD([Total Sales], Dim_Date[date])` | Currency, 0 decimals | Month-to-date net sales |
-| `Sales YTD` | `TOTALYTD([Total Sales], Dim_Date[date])` | Currency, 0 decimals | Fiscal year-to-date net sales |
+| `Sales YTD` | `TOTALYTD([Total Sales], Dim_Date[date], "6/30")` | Currency, 0 decimals | Fiscal year-to-date net sales (June 30 fiscal year-end) |
 | `Sales PY` | `CALCULATE([Total Sales], SAMEPERIODLASTYEAR(Dim_Date[date]))` | Currency, 0 decimals | Prior-year net sales for the same period |
-| `Sales YoY %` | `DIVIDE([Total Sales] - [Sales PY], [Sales PY])` | Percentage, 1 decimal | Year-over-year net sales growth rate |
+| `Sales YoY %` | `IF(HASONEVALUE(Dim_Date[Fiscal Year]), DIVIDE([Total Sales] - [Sales PY], [Sales PY]), BLANK())` | Percentage, 1 decimal | Year-over-year net sales growth rate; blank unless one fiscal year is in context |
 | `Profit YTD` | `TOTALYTD([Total Profit], Dim_Date[date])` | Currency, 0 decimals | Fiscal year-to-date gross profit |
 | `Profit PY` | `CALCULATE([Total Profit], SAMEPERIODLASTYEAR(Dim_Date[date]))` | Currency, 0 decimals | Prior-year gross profit for the same period |
 | `Profit YoY %` | `DIVIDE([Total Profit] - [Profit PY], [Profit PY])` | Percentage, 1 decimal | Year-over-year gross profit growth rate |
@@ -45,17 +45,17 @@ All time-intelligence measures evaluate against `Dim_Date[date]` (active relatio
 
 ## Time Intelligence Verification
 
-Python calculations against the raw `AdventureWorks Sales.xlsx` workbook match the verified Power BI DAX results below. Python joins `Sales_data.OrderDateKey` to `Date_data.DateKey`, sums `Sales Amount`, and uses inclusive date ranges. FY2020 YTD is cumulative from July 1 through each quarter-end; Q4 is through the last available sales date, June 15, 2020. Dollar values are rounded to the nearest dollar.
+Python calculations against the raw `AdventureWorks Sales.xlsx` workbook match the verified Power BI DAX measures below. Python joins `Sales_data.OrderDateKey` to `Date_data.DateKey`, sums `Sales Amount`, and uses inclusive date ranges. FY2020 YTD is cumulative from July 1 through each quarter-end; Q4 is through the last available sales date, June 15, 2020. Dollar values are rounded to the nearest dollar.
 
-| Metric | Python (raw workbook) | Power BI DAX (verified) | Result |
+| Measure / comparison | Python (raw workbook) | Power BI DAX (verified) | Result |
 |---|---:|---:|---|
-| FY2019 equal period (2018-07-01 to 2019-06-15) | $32,894,287 | $32,894,287 | Match |
-| FY2020 equal period (2019-07-01 to 2020-06-15) | $51,878,275 | $51,878,275 | Match |
-| Equal-period YoY growth | 57.7% | 57.7% | Match |
-| FY2020 YTD Q1 (through 2019-09-30) | $13,864,317 | $13,864,317 | Match |
-| FY2020 YTD Q2 (through 2019-12-31) | $27,409,557 | $27,409,557 | Match |
-| FY2020 YTD Q3 (through 2020-03-31) | $39,144,623 | $39,144,623 | Match |
-| FY2020 YTD Q4 (through 2020-06-15) | $51,878,275 | $51,878,275 | Match |
+| FY2019 equal period (2018-07-01 to 2019-06-15) | $32,894,287 | `Sales PY`: $32,894,287 | Match |
+| FY2020 equal period (2019-07-01 to 2020-06-15) | $51,878,275 | `Total Sales`: $51,878,275 | Match |
+| Equal-period YoY growth | +57.7% | `Sales YoY %`: +57.7% | Match |
+| FY2020 YTD Q1 (through 2019-09-30) | $13,864,317 | `Sales YTD`: $13,864,317 | Match |
+| FY2020 YTD Q2 (through 2019-12-31) | $27,409,557 | `Sales YTD`: $27,409,557 | Match |
+| FY2020 YTD Q3 (through 2020-03-31) | $39,144,623 | `Sales YTD`: $39,144,623 | Match |
+| FY2020 YTD Q4 (through 2020-06-15) | $51,878,275 | `Sales YTD`: $51,878,275 | Match |
 
 The unrounded Python equal-period totals are `$32,894,286.63` (FY2019) and `$51,878,274.54` (FY2020), giving `57.712113%` growth. Q4 is a partial fiscal quarter because the workbook snapshot ends before the June 30 fiscal year-end.
 

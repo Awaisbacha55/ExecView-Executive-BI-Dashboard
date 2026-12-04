@@ -49,17 +49,17 @@ Full relationship details and Date Table configuration are documented in [`docs/
 
 ## Time Intelligence Verification
 
-Python totals from the raw workbook were checked against the verified Power BI DAX results. Python joins `Sales_data.OrderDateKey` to `Date_data.DateKey` and sums `Sales Amount`; the equal-period date ranges are inclusive. FY2020 YTD checkpoints accumulate from July 1 through each fiscal quarter end, with Q4 ending at the dataset snapshot date, June 15, 2020. Dollar values are rounded to the nearest dollar.
+Python totals from the raw workbook were checked against the verified Power BI DAX measures. Python joins `Sales_data.OrderDateKey` to `Date_data.DateKey` and sums `Sales Amount`; the equal-period date ranges are inclusive. FY2020 YTD checkpoints accumulate from July 1 through each fiscal quarter end, with Q4 ending at the dataset snapshot date, June 15, 2020. Dollar values are rounded to the nearest dollar.
 
-| Metric | Python (raw workbook) | Power BI DAX (verified) | Result |
+| Measure / comparison | Python (raw workbook) | Power BI DAX (verified) | Result |
 |---|---:|---:|---|
-| FY2019 equal period (2018-07-01 to 2019-06-15) | $32,894,287 | $32,894,287 | Match |
-| FY2020 equal period (2019-07-01 to 2020-06-15) | $51,878,275 | $51,878,275 | Match |
-| Equal-period YoY growth | 57.7% | 57.7% | Match |
-| FY2020 YTD Q1 (through 2019-09-30) | $13,864,317 | $13,864,317 | Match |
-| FY2020 YTD Q2 (through 2019-12-31) | $27,409,557 | $27,409,557 | Match |
-| FY2020 YTD Q3 (through 2020-03-31) | $39,144,623 | $39,144,623 | Match |
-| FY2020 YTD Q4 (through 2020-06-15) | $51,878,275 | $51,878,275 | Match |
+| FY2019 equal period (2018-07-01 to 2019-06-15) | $32,894,287 | `Sales PY`: $32,894,287 | Match |
+| FY2020 equal period (2019-07-01 to 2020-06-15) | $51,878,275 | `Total Sales`: $51,878,275 | Match |
+| Equal-period YoY growth | +57.7% | `Sales YoY %`: +57.7% | Match |
+| FY2020 YTD Q1 (through 2019-09-30) | $13,864,317 | `Sales YTD`: $13,864,317 | Match |
+| FY2020 YTD Q2 (through 2019-12-31) | $27,409,557 | `Sales YTD`: $27,409,557 | Match |
+| FY2020 YTD Q3 (through 2020-03-31) | $39,144,623 | `Sales YTD`: $39,144,623 | Match |
+| FY2020 YTD Q4 (through 2020-06-15) | $51,878,275 | `Sales YTD`: $51,878,275 | Match |
 
 Unrounded Python totals are `$32,894,286.63` for FY2019 and `$51,878,274.54` for FY2020; the calculated growth is `57.712113%`. The FY2020 Q4/YTD total reflects the source data ending June 15, not the June 30 fiscal year-end.
 
