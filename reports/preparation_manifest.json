@@ -1,6 +1,6 @@
 {
   "source_file": "data\\raw\\AdventureWorks Sales.xlsx",
-  "prepared_timestamp_utc": "2026-11-28T07:30:15.310272+00:00",
+  "prepared_timestamp_utc": "2026-12-05T16:28:42.481504+00:00",
   "tables": [
     {
       "source_sheet": "Sales Order_data",
@@ -88,6 +88,33 @@
       "rows_removed": 0,
       "transformations": [
         "Trimmed text whitespace and standardized column names to snake_case."
+      ]
+    }
+  ],
+  "derived_tables": [
+    {
+      "table": "fact_targets",
+      "output_file": "data\\processed\\fact_targets.csv",
+      "rows": 360,
+      "columns": [
+        "sales_territory_key",
+        "region",
+        "date_key",
+        "fiscal_year",
+        "fiscal_quarter",
+        "fiscal_month",
+        "actual_sales",
+        "target_basis_fiscal_year",
+        "target_basis_method",
+        "target_basis_sales",
+        "target_sales"
+      ],
+      "transformations": [
+        "Joined Sales_data.OrderDateKey to Date_data.DateKey and aggregated sales by territory and month.",
+        "Used the first day of each month as date_key for the Dim_Date relationship; fiscal_month is July=1 through June=12.",
+        "Set FY2018 targets to the same FY2018 month actual as a non-zero baseline; FY2019 and FY2020 use prior-fiscal-year same-month actuals.",
+        "When same-month basis sales are absent or zero, used that territory's average monthly sales in the basis fiscal year and recorded the fallback method.",
+        "Calculated target_sales as target_basis_sales multiplied by 1.10; excluded territories without sales facts."
       ]
     }
   ]

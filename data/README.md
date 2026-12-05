@@ -13,6 +13,9 @@ This directory separates untouched source files from reproducible cleaned output
   - `dim_date_clean.csv` (from `Date_data`)
   - `dim_product_clean.csv` (from `Product_data`)
   - `dim_customer_clean.csv` (from `Customer_data`)
+  - `fact_targets.csv` (generated from sales when the workbook has no `Targets` or `Sales_Targets` sheet)
+
+`fact_targets.csv` is aggregated at territory and fiscal-month grain. Its `date_key` is the first day of each month and joins to `Dim_Date[date_key]`; `sales_territory_key` joins to the territory dimension. FY2018 uses same-month FY2018 actual sales as its baseline, while FY2019 and FY2020 use prior-fiscal-year same-month actual sales. If a basis month has no sales, the generator uses that territory's average monthly sales in the basis fiscal year and marks the row with `target_basis_method`. Each basis is increased by 10%. FY2020 June actuals are partial because the source ends on June 15, 2020.
 
 ## Reproducing Cleaned Data
 

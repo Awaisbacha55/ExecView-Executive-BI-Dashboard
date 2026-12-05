@@ -9,7 +9,16 @@
 - **Total Sales:** **`$110M`** (`$109.81M` exact net revenue across Internet and Reseller channels)
 - **Total Profit:** **`$13M`**
 - **Overall Profit Margin:** **`11.4%`**
-- **Target Performance:** Across the evaluated multi-channel slice in the *Sales & Product Deep-Dive*, **Target Variance %** stands at **`-9.1%`** against `Sales Target`, indicating an opportunity to close a ~9% revenue gap through higher-margin channel mix and regional focus.
+- **FY2020 Target Performance:** Using independent regional monthly targets from `Fact_Targets`, FY2020 sales were **`$51.88M`** against a **`$37.48M`** target, a **`+38.4%`** variance. June 2020 is partial because the source ends on June 15.
+
+| FY2020 territory group | Actual sales | Target sales | Target Variance % |
+|---|---:|---:|---:|
+| **Europe** | $13.22M | $5.47M | **+141.6%** |
+| **Pacific** | $5.73M | $2.44M | **+134.7%** |
+| **North America** | $32.92M | $29.56M | **+11.4%** |
+
+Variance is calculated as `(actual sales - target sales) / target sales`. The target table uses prior-fiscal-year same-month actual sales × `1.10` by region; where same-month basis sales are absent, it uses that region's average monthly sales in the basis fiscal year.
+Because the target is only region-month-grained, these results use unfiltered product sales; a product-filtered view such as Mountain Bikes must not be compared with the full regional target.
 
 ---
 
@@ -60,5 +69,5 @@ Revenue is heavily concentrated in a single product line:
    - Because Internet sales deliver **`45.4%` gross margin** vs. **`5.4%`** for Reseller sales, shifting even 5–10% of promotional spend toward D2C acquisition and repeat-buyer retention (building on the `FY2020` returning-customer momentum) will disproportionately lift company-wide Profit Margin above `11.4%`.
 2. **Audit Negative-Margin Reseller SKUs & Bundle Accessories with Bikes:**
    - Review wholesale pricing and discount tiers on Reseller apparel/accessories showing `-10.0%` margins (e.g., *AWC Logo Cap*, *Long-Sleeve Logo Jersey*), and introduce high-margin D2C accessory/clothing bundles at checkout to raise `Accessories` (`$1M`) and `Clothing` (`$2M`) attach rates on `$95M` in Bike purchases.
-3. **Replicate Europe's Margin Playbook in North America:**
-   - North America leads in volume (`Southwest $24M`, `Canada $16M`, `Northwest $16M`) but is diluted by low-margin Reseller volume (`5.1%` margin). Apply Europe's balanced channel strategy (`17.8%` overall margin) to top North American metros to close the **`-9.1%` Target Variance** while expanding net profit.
+3. **Recover North America's Reseller channel and replicate Europe's Q4 expansion:**
+   - North America has the smallest positive FY2020 target variance (`+11.4%`) despite the largest regional sales base. Review North American Reseller volume and margins, then investigate Europe's Q4 expansion for repeatable drivers. Germany's May 2020 actual sales of `$407,244` against a `$76,972` target (`+429.1%`) is a strong breakout to examine before assuming it will repeat.

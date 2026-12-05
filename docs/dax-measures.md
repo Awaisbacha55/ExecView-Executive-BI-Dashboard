@@ -21,8 +21,10 @@ All DAX measures are centralized inside the dedicated `_Measures` table in [`pow
 
 | Measure | DAX Expression | Format | Business Definition |
 |---|---|---|---|
-| `Sales Target` | `SUM(Fact_Sales[sales_amount]) * 1.10` *(or target baseline)* | Currency, 0 decimals | Revenue benchmark used for target-vs-actual tracking |
-| `Target Variance %` | `DIVIDE([Total Sales] - [Sales Target], [Sales Target], 0)` | Percentage, 1 decimal | Percentage gap between actual `Total Sales` and `Sales Target` |
+| `Sales Target` | `IF(ISINSCOPE(Fact_Sales[channel]) || HASONEVALUE(Fact_Sales[channel]), BLANK(), SUM(Fact_Targets[target_sales]))` | Currency, 0 decimals | Independent region-month target; blank on channel rows or when a single channel is filtered because targets are not channel-grained |
+| `Target Variance %` | `IF(ISBLANK([Sales Target]), BLANK(), DIVIDE([Total Sales] - [Sales Target], [Sales Target]))` | Percentage, 1 decimal | Actual sales variance against the independent target; blank when the target is unavailable |
+
+`Fact_Targets` is keyed by `sales_territory_key` and month-start `date_key`. It uses prior-fiscal-year same-month sales × `1.10`, with a region fiscal-year average fallback when a same-month basis is missing or zero. Its targets are not product-grained, so product-filtered actuals must not be compared with the full region-month target without a separately allocated product target.
 
 ---
 

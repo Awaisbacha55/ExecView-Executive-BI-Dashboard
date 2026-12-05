@@ -38,12 +38,34 @@ Full relationship details and Date Table configuration are documented in [`docs/
 
 ## Data Modeling, DAX Engineering & Governance
 
-- **Star Schema:** `Fact_Sales` (`121,253` rows) surrounded by 5 conformed dimensions (`Dim_Date`, `Dim_Product`, `Dim_Customer`, `Dim_Reseller`, `Dim_SalesTerritory`) with `1:*` single-direction (`Dimension -> Fact`) relationships, plus inactive role-playing date keys (`due_date_key`, `ship_date_key`).
+- **Star Schema:** `Fact_Sales` (`121,253` rows) is surrounded by 5 conformed dimensions (`Dim_Date`, `Dim_Product`, `Dim_Customer`, `Dim_Reseller`, `Dim_SalesTerritory`) with `1:*` single-direction relationships, plus inactive role-playing date keys (`due_date_key`, `ship_date_key`). The independent monthly `Fact_Targets` table is keyed to `Dim_Date` and `Dim_SalesTerritory`.
 - **DAX Measure Library (18+ Measures):** Centralized in `_Measures` across Core Financial KPIs, Target & Variance (`Sales Target`, `Target Variance %`), Time Intelligence (`MTD`, `YTD`, `PY`, `YoY %`, `USERELATIONSHIP` for `Shipped Sales`), and Customer Intelligence (`New Customers`, `Returning Customers`). See [`docs/dax-measures.md`](docs/dax-measures.md).
 - **Interactive UX & Governance:**
   - **Drill-Through:** Hidden `Region & Product Detail` page for line-item transaction inspection.
   - **Custom Tooltips:** Hidden `KPI Tooltip` hover page for contextual metric breakdowns.
   - **Row-Level Security (RLS):** Regional manager roles (`North America`, `Europe`, `Pacific`) filtering `Dim_SalesTerritory[group]`.
+
+### Independent Target Measures
+
+`Fact_Targets` contains prior-fiscal-year same-month sales × `1.10` by region and fiscal month. Because it is not channel-grained, `Sales Target` returns blank when a single channel is in context.
+
+```DAX
+Sales Target =
+IF(
+    ISINSCOPE(Fact_Sales[channel]) || HASONEVALUE(Fact_Sales[channel]),
+    BLANK(),
+    SUM(Fact_Targets[target_sales])
+)
+
+Target Variance % =
+IF(
+    ISBLANK([Sales Target]),
+    BLANK(),
+    DIVIDE([Total Sales] - [Sales Target], [Sales Target])
+)
+```
+
+`Fact_Targets` has no product grain, so do not compare product-filtered actual sales with the full region-month target.
 
 ---
 
@@ -73,7 +95,7 @@ Tracks headline KPIs (**`$110M` Total Sales**, **`$13M` Total Profit**, **`11.4%
 ![Executive Overview](docs/images/executive-overview.png)
 
 ### 2. Sales & Product Deep-Dive
-Compares `Total Sales` vs. `Sales Target` across product hierarchies, tracks `Ordered vs. Shipped Sales` alongside `Target Variance %`, and breaks down `Internet` (`45.4%` margin) vs. `Reseller` (`5.4%` margin) performance by territory group with conditional formatting.
+Explores sales by product hierarchy, compares actual sales with targets at region-month grain, tracks `Ordered vs. Shipped Sales`, and breaks down `Internet` (`45.4%` margin) vs. `Reseller` (`5.4%` margin) performance by territory group with conditional formatting.
 
 ![Sales & Product Deep-Dive](docs/images/sales-deep-dive.png)
 
