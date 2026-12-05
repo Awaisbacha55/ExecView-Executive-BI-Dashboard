@@ -35,8 +35,8 @@ All time-intelligence measures evaluate against `Dim_Date[date]` (active relatio
 | `Sales MTD` | `TOTALMTD([Total Sales], Dim_Date[date])` | Currency, 0 decimals | Month-to-date net sales |
 | `Sales YTD` | `TOTALYTD([Total Sales], Dim_Date[date], "6/30")` | Currency, 0 decimals | Fiscal year-to-date net sales (June 30 fiscal year-end) |
 | `Sales PY` | `CALCULATE([Total Sales], SAMEPERIODLASTYEAR(Dim_Date[date]))` | Currency, 0 decimals | Prior-year net sales for the same period |
-| `Sales YoY %` | `IF(HASONEVALUE(Dim_Date[Fiscal Year]), DIVIDE([Total Sales] - [Sales PY], [Sales PY]), BLANK())` | Percentage, 1 decimal | Year-over-year net sales growth rate; blank unless one fiscal year is in context |
-| `Profit YTD` | `TOTALYTD([Total Profit], Dim_Date[date])` | Currency, 0 decimals | Fiscal year-to-date gross profit |
+| `Sales YoY %` | `IF(HASONEVALUE(Dim_Date[fiscal_year]), DIVIDE([Total Sales] - [Sales PY], [Sales PY]), BLANK())` | Percentage, 1 decimal | Year-over-year net sales growth rate; blank unless one fiscal year is in context |
+| `Profit YTD` | `TOTALYTD([Total Profit], Dim_Date[date], "6/30")` | Currency, 0 decimals | Fiscal year-to-date gross profit (June 30 fiscal year-end) |
 | `Profit PY` | `CALCULATE([Total Profit], SAMEPERIODLASTYEAR(Dim_Date[date]))` | Currency, 0 decimals | Prior-year gross profit for the same period |
 | `Profit YoY %` | `DIVIDE([Total Profit] - [Profit PY], [Profit PY])` | Percentage, 1 decimal | Year-over-year gross profit growth rate |
 | `Shipped Sales` | `CALCULATE([Total Sales], USERELATIONSHIP(Dim_Date[date_key], Fact_Sales[ship_date_key]))` | Currency, 0 decimals | Sales evaluated by shipment date via `USERELATIONSHIP` |

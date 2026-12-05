@@ -49,7 +49,7 @@ Full relationship details and Date Table configuration are documented in [`docs/
 
 ## Time Intelligence Verification
 
-Python totals from the raw workbook were checked against the verified Power BI DAX measures. Python joins `Sales_data.OrderDateKey` to `Date_data.DateKey` and sums `Sales Amount`; the equal-period date ranges are inclusive. FY2020 YTD checkpoints accumulate from July 1 through each fiscal quarter end, with Q4 ending at the dataset snapshot date, June 15, 2020. Dollar values are rounded to the nearest dollar.
+Python totals from the raw workbook were checked against the Power BI DAX measures. Python joins `Sales_data.OrderDateKey` to `Date_data.DateKey` and sums `Sales Amount`; the equal-period date ranges are inclusive. Fiscal YTD uses a June 30 year-end (`TOTALYTD([Total Sales], Dim_Date[date], "6/30")`). FY2020 YTD checkpoints accumulate from July 1 through each fiscal quarter end, with Q4 ending at the dataset snapshot date, June 15, 2020. Dollar values are rounded to the nearest dollar.
 
 | Measure / comparison | Python (raw workbook) | Power BI DAX (verified) | Result |
 |---|---:|---:|---|
